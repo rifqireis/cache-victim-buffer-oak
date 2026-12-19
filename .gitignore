@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+*~
+*.swp
+.vscode/
+.idea/
+
+# Temporary / Scratch
+*.tmp
+
+# Raw WhatsApp archive duplicates (already extracted under docs/extracted_*)
+docs/*.zip
+

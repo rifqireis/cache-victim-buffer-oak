@@ -1,0 +1,15 @@
+{
+  "project_title": "Optimalisasi Cache Memory Menggunakan Pemetaan 2-Way Set-Associative dan Victim Buffer untuk Mengurangi Conflict Miss",
+  "address_bits": 8,
+  "block_size_bytes": 4,
+  "main_cache_blocks": 8,
+  "proposed_num_sets": 4,
+  "proposed_ways": 2,
+  "victim_buffer_entries": 2,
+  "latencies": {
+    "cache_hit_cycles": 1,
+    "victim_hit_cycles": 2,
+    "miss_penalty_cycles": 20
+  },
+  "write_policy": "read-only (write-through baseline model)"
+}

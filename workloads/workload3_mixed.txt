@@ -1,0 +1,13 @@
+# Workload 3: Campuran / Mixed (Sekuensial + Strided + Pengulangan Lokal)
+# Merepresentasikan pola campuran: traversal array singkat, akses strided antar-blok,
+# serta pengulangan working set lokal (menguji interaksi beberapa set dan Victim Buffer).
+# Burst sekuensial 1 (Blok 0 & 1)
+0 1 2 3 4 5 6 7
+# Akses strided berjarak 32 byte + pengulangan lokal (konflik Set 0 & offset berbeda)
+16 48 80 16 48 16 48 17 49
+# Burst sekuensial 2 pada region memori lain (Blok 32 & 33)
+128 129 130 131 132 133 134 135
+# Kembali ke hotspot konflik 3 blok pada Index/Set 0 lalu loop rapat 2 blok terpanas
+0 32 64 0 32 0 32 1 33 0 32 64 0 32 0 32
+# Akses penutup pada blok sekuensial awal
+4 5 6 7 16 17 48 49

@@ -1,0 +1,9 @@
+# Workload 2: Konflik Berulang / Ping-Pong (Conflict Miss Stress Test)
+# Semua alamat (0, 32, 64, 96) memetakan ke Index 0 pada Baseline (3-bit idx) dan Set 0 pada Usulan (2-bit idx).
+# Fase 1: Ping-pong 2 blok (0, 32) -> Baseline 100% conflict miss; 2-Way menyerap jadi Cache Hit.
+0 32 0 32 0 32 0 32
+# Fase 2: Konflik 3 blok + pergeseran hot pair (64 masuk menggusur LRU ke VB, lalu 0 & 32 kembali aktif).
+# Menguji eviksi ke Victim Buffer, Victim Hit, dan promosi swap ala Jouppi (v2 vs v1).
+64 0 32 64 0 32 0 32
+# Fase 3: Loop 4 blok pada set yang sama (96, 0, 32, 64) -> tepat memenuhi 2 Way + 2 entri Victim Buffer.
+96 0 32 64 96 0 32 64 96 0 32 64 96 0 32 64
