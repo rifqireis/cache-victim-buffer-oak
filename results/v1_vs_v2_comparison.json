@@ -1,0 +1,56 @@
+[
+  {
+    "workload": "Workload 1 (Sekuensial)",
+    "v1_noswap": {
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "effective_hit_rate_pct": 87.5,
+      "amat_cycles": 3.375
+    },
+    "v2_jouppi_swap": {
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "effective_hit_rate_pct": 87.5,
+      "amat_cycles": 3.375
+    },
+    "amat_delta_v2_minus_v1": 0.0
+  },
+  {
+    "workload": "Workload 2 (Konflik Ping-Pong)",
+    "v1_noswap": {
+      "cache_hits": 17,
+      "victim_hits": 11,
+      "total_misses": 4,
+      "effective_hit_rate_pct": 87.5,
+      "amat_cycles": 3.7188
+    },
+    "v2_jouppi_swap": {
+      "cache_hits": 8,
+      "victim_hits": 20,
+      "total_misses": 4,
+      "effective_hit_rate_pct": 87.5,
+      "amat_cycles": 4.0
+    },
+    "amat_delta_v2_minus_v1": 0.2812
+  },
+  {
+    "workload": "Workload 3 (Campuran)",
+    "v1_noswap": {
+      "cache_hits": 28,
+      "victim_hits": 9,
+      "total_misses": 12,
+      "effective_hit_rate_pct": 75.51,
+      "amat_cycles": 5.8367
+    },
+    "v2_jouppi_swap": {
+      "cache_hits": 30,
+      "victim_hits": 7,
+      "total_misses": 12,
+      "effective_hit_rate_pct": 75.51,
+      "amat_cycles": 5.7959
+    },
+    "amat_delta_v2_minus_v1": -0.0408
+  }
+]

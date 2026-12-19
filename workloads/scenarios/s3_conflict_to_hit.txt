@@ -1,0 +1,3 @@
+# Skenario 3: Conflict Miss di Baseline menjadi Hit di Usulan
+# Alamat 0 (Blok 0) dan 32 (Blok 8) sama-sama memiliki Index 0 di kedua model.
+0 32 0 32 0 32

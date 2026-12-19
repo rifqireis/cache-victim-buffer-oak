@@ -1,0 +1,10 @@
+workload,model,total_accesses,cache_hits,victim_hits,total_misses,main_cache_hit_rate_pct,victim_hit_rate_pct,effective_hit_rate_pct,miss_rate_pct,total_cycles,amat_cycles,total_data_bytes,tag_comparators,metadata_bits
+Workload 1 (Sekuensial),Baseline (Direct-Mapped),64,56,0,8,87.50,0.00,87.50,12.50,216,3.3750,32,1,32
+Workload 1 (Sekuensial),Usulan v1 (2-Way + VB No-Swap),64,56,0,8,87.50,0.00,87.50,12.50,216,3.3750,40,4,59
+Workload 1 (Sekuensial),Usulan v2 (2-Way + VB Swap),64,56,0,8,87.50,0.00,87.50,12.50,216,3.3750,40,4,59
+Workload 2 (Konflik Ping-Pong),Baseline (Direct-Mapped),32,0,0,32,0.00,0.00,0.00,100.00,640,20.0000,32,1,32
+Workload 2 (Konflik Ping-Pong),Usulan v1 (2-Way + VB No-Swap),32,17,11,4,53.12,34.38,87.50,12.50,119,3.7188,40,4,59
+Workload 2 (Konflik Ping-Pong),Usulan v2 (2-Way + VB Swap),32,8,20,4,25.00,62.50,87.50,12.50,128,4.0000,40,4,59
+Workload 3 (Campuran),Baseline (Direct-Mapped),49,17,0,32,34.69,0.00,34.69,65.31,657,13.4082,32,1,32
+Workload 3 (Campuran),Usulan v1 (2-Way + VB No-Swap),49,28,9,12,57.14,18.37,75.51,24.49,286,5.8367,40,4,59
+Workload 3 (Campuran),Usulan v2 (2-Way + VB Swap),49,30,7,12,61.22,14.29,75.51,24.49,284,5.7959,40,4,59

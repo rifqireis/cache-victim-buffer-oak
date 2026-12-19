@@ -1,0 +1,314 @@
+[
+  {
+    "scenario": "s1_cold_start",
+    "passed": true,
+    "verification_note": "Baseline miss=4/4, Usulan miss=4/4",
+    "trace_length": 4,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 4,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 4,
+      "total_cycles": 80,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 4,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 4,
+      "total_cycles": 80,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  },
+  {
+    "scenario": "s2_pure_cache_hit",
+    "passed": true,
+    "verification_note": "Baseline hit=10/12, Usulan hit=10/12",
+    "trace_length": 12,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 12,
+      "cache_hits": 10,
+      "victim_hits": 0,
+      "total_misses": 2,
+      "total_cycles": 50,
+      "main_cache_hit_rate_pct": 83.33,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 83.33,
+      "miss_rate_pct": 16.67,
+      "amat_cycles": 4.1667,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 12,
+      "cache_hits": 10,
+      "victim_hits": 0,
+      "total_misses": 2,
+      "total_cycles": 50,
+      "main_cache_hit_rate_pct": 83.33,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 83.33,
+      "miss_rate_pct": 16.67,
+      "amat_cycles": 4.1667,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  },
+  {
+    "scenario": "s3_conflict_to_hit",
+    "passed": true,
+    "verification_note": "Baseline HR=0.00% (0 hit), Usulan HR=66.67% (4 cache hit)",
+    "trace_length": 6,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 6,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 6,
+      "total_cycles": 120,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 6,
+      "cache_hits": 4,
+      "victim_hits": 0,
+      "total_misses": 2,
+      "total_cycles": 44,
+      "main_cache_hit_rate_pct": 66.67,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 66.67,
+      "miss_rate_pct": 33.33,
+      "amat_cycles": 7.3333,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  },
+  {
+    "scenario": "s4_eviction_victim_hit",
+    "passed": true,
+    "verification_note": "Eviksi=True, VictimHit=1, CacheHitPascaSwap=1, AMAT=12.60",
+    "trace_length": 5,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 5,
+      "cache_hits": 1,
+      "victim_hits": 0,
+      "total_misses": 4,
+      "total_cycles": 81,
+      "main_cache_hit_rate_pct": 20.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 20.0,
+      "miss_rate_pct": 80.0,
+      "amat_cycles": 16.2,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 5,
+      "cache_hits": 1,
+      "victim_hits": 1,
+      "total_misses": 3,
+      "total_cycles": 63,
+      "main_cache_hit_rate_pct": 20.0,
+      "victim_hit_rate_pct": 20.0,
+      "effective_hit_rate_pct": 40.0,
+      "miss_rate_pct": 60.0,
+      "amat_cycles": 12.6,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  },
+  {
+    "scenario": "s5_capacity_overflow",
+    "passed": true,
+    "verification_note": "Overflow terkonfirmasi: Baseline miss=32, Usulan miss=32",
+    "trace_length": 32,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 32,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 32,
+      "total_cycles": 640,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 32,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 32,
+      "total_cycles": 640,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  },
+  {
+    "scenario": "s6_extreme_addresses",
+    "passed": true,
+    "verification_note": "0x00 & 0xFF terdekode valid; Baseline hit=4, Usulan hit=4",
+    "trace_length": 6,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 6,
+      "cache_hits": 4,
+      "victim_hits": 0,
+      "total_misses": 2,
+      "total_cycles": 44,
+      "main_cache_hit_rate_pct": 66.67,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 66.67,
+      "miss_rate_pct": 33.33,
+      "amat_cycles": 7.3333,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 6,
+      "cache_hits": 4,
+      "victim_hits": 0,
+      "total_misses": 2,
+      "total_cycles": 44,
+      "main_cache_hit_rate_pct": 66.67,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 66.67,
+      "miss_rate_pct": 33.33,
+      "amat_cycles": 7.3333,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    }
+  }
+]

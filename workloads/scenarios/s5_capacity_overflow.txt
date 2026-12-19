@@ -1,0 +1,5 @@
+# Skenario 5: Capacity Overflow (>10 Blok Unik Bergantian)
+# 16 blok unik (Blok 0..15, alamat 0..60 kelipatan 4) melampaui kapasitas cache utama (8 blok)
+# maupun total kapasitas Usulan (8 blok cache utama + 2 entri Victim Buffer = 10 blok).
+0 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60
+0 4 8 12 16 20 24 28 32 36 40 44 48 52 56 60

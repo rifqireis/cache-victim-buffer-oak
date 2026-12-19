@@ -1,0 +1,6 @@
+# Skenario 4: Penggusuran Blok (Eviction) ke Victim Buffer & Terjadi Victim Hit
+# 0 & 32 mengisi penuh Set 0 (Way 0 & Way 1).
+# 64 menggusur Blok 0 (LRU) ke Victim Buffer.
+# Akses 0 berikutnya memicu VICTIM_HIT (2 siklus) + swap kembali ke cache utama.
+# Akses 0 sekali lagi membuktikan Blok 0 kini berada di cache utama (CACHE_HIT, 1 siklus).
+0 32 64 0 0

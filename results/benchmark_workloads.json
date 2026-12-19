@@ -1,0 +1,236 @@
+[
+  {
+    "workload": "Workload 1 (Sekuensial)",
+    "trace_length": 64,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 64,
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "total_cycles": 216,
+      "main_cache_hit_rate_pct": 87.5,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 3.375,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v1_noswap": {
+      "model_name": "Usulan v1 (2-Way + VB No-Swap)",
+      "variant": "proposed_v1_noswap",
+      "total_accesses": 64,
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "total_cycles": 216,
+      "main_cache_hit_rate_pct": 87.5,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 3.375,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 64,
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "total_cycles": 216,
+      "main_cache_hit_rate_pct": 87.5,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 3.375,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "improvement_v2_over_baseline": {
+      "effective_hit_rate_delta_pct": 0.0,
+      "amat_reduction_cycles": 0.0,
+      "amat_reduction_pct": 0.0
+    }
+  },
+  {
+    "workload": "Workload 2 (Konflik Ping-Pong)",
+    "trace_length": 32,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 32,
+      "cache_hits": 0,
+      "victim_hits": 0,
+      "total_misses": 32,
+      "total_cycles": 640,
+      "main_cache_hit_rate_pct": 0.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 0.0,
+      "miss_rate_pct": 100.0,
+      "amat_cycles": 20.0,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v1_noswap": {
+      "model_name": "Usulan v1 (2-Way + VB No-Swap)",
+      "variant": "proposed_v1_noswap",
+      "total_accesses": 32,
+      "cache_hits": 17,
+      "victim_hits": 11,
+      "total_misses": 4,
+      "total_cycles": 119,
+      "main_cache_hit_rate_pct": 53.12,
+      "victim_hit_rate_pct": 34.38,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 3.7188,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 32,
+      "cache_hits": 8,
+      "victim_hits": 20,
+      "total_misses": 4,
+      "total_cycles": 128,
+      "main_cache_hit_rate_pct": 25.0,
+      "victim_hit_rate_pct": 62.5,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 4.0,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "improvement_v2_over_baseline": {
+      "effective_hit_rate_delta_pct": 87.5,
+      "amat_reduction_cycles": 16.0,
+      "amat_reduction_pct": 80.0
+    }
+  },
+  {
+    "workload": "Workload 3 (Campuran)",
+    "trace_length": 49,
+    "baseline": {
+      "model_name": "Baseline (Direct-Mapped)",
+      "variant": "baseline",
+      "total_accesses": 49,
+      "cache_hits": 17,
+      "victim_hits": 0,
+      "total_misses": 32,
+      "total_cycles": 657,
+      "main_cache_hit_rate_pct": 34.69,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 34.69,
+      "miss_rate_pct": 65.31,
+      "amat_cycles": 13.4082,
+      "complexity": {
+        "model_name": "Baseline (Direct-Mapped)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 1,
+        "metadata_bits": 32,
+        "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "proposed_v1_noswap": {
+      "model_name": "Usulan v1 (2-Way + VB No-Swap)",
+      "variant": "proposed_v1_noswap",
+      "total_accesses": 49,
+      "cache_hits": 28,
+      "victim_hits": 9,
+      "total_misses": 12,
+      "total_cycles": 286,
+      "main_cache_hit_rate_pct": 57.14,
+      "victim_hit_rate_pct": 18.37,
+      "effective_hit_rate_pct": 75.51,
+      "miss_rate_pct": 24.49,
+      "amat_cycles": 5.8367,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "proposed_v2_swap": {
+      "model_name": "Usulan v2 (2-Way + VB Swap)",
+      "variant": "proposed_v2_swap",
+      "total_accesses": 49,
+      "cache_hits": 30,
+      "victim_hits": 7,
+      "total_misses": 12,
+      "total_cycles": 284,
+      "main_cache_hit_rate_pct": 61.22,
+      "victim_hit_rate_pct": 14.29,
+      "effective_hit_rate_pct": 75.51,
+      "miss_rate_pct": 24.49,
+      "amat_cycles": 5.7959,
+      "complexity": {
+        "model_name": "Usulan (2-Way Set-Associative + Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 8,
+        "total_data_bytes": 40,
+        "tag_comparators": 4,
+        "metadata_bits": 59,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU + 14b VB (2x(6+1)) + 1b FIFO = 59 bit"
+      }
+    },
+    "improvement_v2_over_baseline": {
+      "effective_hit_rate_delta_pct": 40.82,
+      "amat_reduction_cycles": 7.6122,
+      "amat_reduction_pct": 56.77
+    }
+  }
+]
