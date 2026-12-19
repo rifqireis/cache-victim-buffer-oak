@@ -99,11 +99,24 @@ def compute_complexity(config: CacheConfig, model_type: str) -> ComplexityMetric
         # FIFO pointer: 1 bit (untuk 2 entri)
         main_meta = config.main_cache_blocks * (config.proposed_tag_bits + 1)
         lru_bits = config.proposed_num_sets if config.proposed_ways == 2 else config.proposed_num_sets * 2
+        if config.victim_buffer_entries == 0:
+            total_meta = main_meta + lru_bits
+            return ComplexityMetrics(
+                model_name="Kontrol (2-Way Tanpa Victim Buffer)",
+                main_cache_bytes=main_bytes,
+                victim_buffer_bytes=0,
+                total_data_bytes=main_bytes,
+                tag_comparators=config.proposed_ways,
+                metadata_bits=total_meta,
+                metadata_breakdown=(
+                    f"{main_meta}b cache ({config.main_cache_blocks}x({config.proposed_tag_bits}+1)) + "
+                    f"{lru_bits}b LRU = {total_meta} bit"
+                ),
+            )
+
         vb_bytes = config.victim_buffer_entries * config.block_size_bytes
         vb_meta = config.victim_buffer_entries * (config.block_address_bits + 1)
         fifo_bits = 1 if config.victim_buffer_entries == 2 else (config.victim_buffer_entries.bit_length())
-        if config.victim_buffer_entries == 0:
-            fifo_bits = 0
         total_meta = main_meta + lru_bits + vb_meta + fifo_bits
         comparators = config.proposed_ways + config.victim_buffer_entries
         return ComplexityMetrics(

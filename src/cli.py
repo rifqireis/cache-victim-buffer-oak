@@ -27,7 +27,7 @@ def _print_comparison_summary(res: ComparisonResult) -> None:
         f"{'Model':<32} {'CH':>4} {'VH':>4} {'TM':>4} {'MainHR':>8} {'EffHR':>8} {'Cycles':>7} {'AMAT':>8}"
     )
     print("-" * 84)
-    for s in (res.baseline, res.proposed_v1, res.proposed_v2):
+    for s in (res.baseline, res.two_way_no_vb, res.proposed_v1, res.proposed_v2):
         print(
             f"{s.model_name:<32} {s.cache_hits:>4} {s.victim_hits:>4} {s.total_misses:>4} "
             f"{s.main_cache_hit_rate_pct:>7.2f}% {s.effective_hit_rate_pct:>7.2f}% "

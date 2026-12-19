@@ -95,7 +95,7 @@ class DirectMappedCache:
                 tag=decoded.tag,
                 index=decoded.index,
                 offset=decoded.offset,
-                status="CACHE_HIT",
+                status="HIT",
                 cycles=cycles,
                 way_used=0,
                 evicted_block=None,
@@ -122,7 +122,7 @@ class DirectMappedCache:
                 tag=decoded.tag,
                 index=decoded.index,
                 offset=decoded.offset,
-                status="TOTAL_MISS",
+                status="MISS",
                 cycles=cycles,
                 way_used=0,
                 evicted_block=evicted,
@@ -364,12 +364,15 @@ class TwoWayVictimCache:
         effective_hr = ((self.cache_hits + self.victim_hits) / n * 100.0) if n > 0 else 0.0
         miss_rate = (self.total_misses / n * 100.0) if n > 0 else 0.0
         amat = (self.total_cycles / n) if n > 0 else 0.0
-        variant = "proposed_v2_swap" if self.swap_on_victim_hit else "proposed_v1_noswap"
-        label = (
-            "Usulan v2 (2-Way + VB Swap)"
-            if self.swap_on_victim_hit
-            else "Usulan v1 (2-Way + VB No-Swap)"
-        )
+        if self.config.victim_buffer_entries == 0:
+            variant = "two_way_no_vb"
+            label = "Kontrol (2-Way Tanpa VB)"
+        elif self.swap_on_victim_hit:
+            variant = "proposed_v2_swap"
+            label = "Usulan v2 (2-Way + VB Swap)"
+        else:
+            variant = "proposed_v1_noswap"
+            label = "Usulan v1 (2-Way + VB No-Swap)"
         return SimulationSummary(
             model_name=label,
             variant=variant,

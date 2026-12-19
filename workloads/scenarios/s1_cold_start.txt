@@ -1,3 +1,2 @@
-# Skenario 1: Cold Start (Cache Kosong)
-# Empat blok berbeda diakses pertama kali saat cache masih kosong seluruhnya.
+# Skenario 1: Cold start (cache masih kosong, 4 blok berbeda)
 0 4 8 12

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -15,26 +15,31 @@ from .trace_loader import load_trace_file
 
 @dataclass(frozen=True)
 class ComparisonResult:
-    """Hasil simulasi satu workload pada Baseline, Usulan v1 (No-Swap), dan Usulan v2 (Swap)."""
+    """Hasil simulasi satu workload pada Baseline, Kontrol 2-Way Tanpa VB, Usulan v1, dan Usulan v2."""
 
     name: str
     trace_length: int
     baseline: SimulationSummary
+    two_way_no_vb: SimulationSummary
     proposed_v1: SimulationSummary
     proposed_v2: SimulationSummary
     baseline_events: list[AccessEvent]
+    two_way_no_vb_events: list[AccessEvent]
     proposed_v1_events: list[AccessEvent]
     proposed_v2_events: list[AccessEvent]
 
 
 def run_comparison(name: str, addresses: list[int], config: CacheConfig | None = None) -> ComparisonResult:
-    """Menjalankan trace yang sama pada Baseline, Usulan v1, dan Usulan v2 dengan state awal kosong."""
+    """Menjalankan trace yang sama pada Baseline, Kontrol 2-Way tanpa VB, Usulan v1, dan Usulan v2."""
     cfg = config or CacheConfig()
+    no_vb_cfg = replace(cfg, victim_buffer_entries=0)
     baseline_sim = DirectMappedCache(cfg)
+    no_vb_sim = TwoWayVictimCache(no_vb_cfg, swap_on_victim_hit=True)
     v1_sim = TwoWayVictimCache(cfg, swap_on_victim_hit=False)
     v2_sim = TwoWayVictimCache(cfg, swap_on_victim_hit=True)
 
     b_sum = baseline_sim.run_trace(addresses)
+    no_vb_sum = no_vb_sim.run_trace(addresses)
     v1_sum = v1_sim.run_trace(addresses)
     v2_sum = v2_sim.run_trace(addresses)
 
@@ -42,9 +47,11 @@ def run_comparison(name: str, addresses: list[int], config: CacheConfig | None =
         name=name,
         trace_length=len(addresses),
         baseline=b_sum,
+        two_way_no_vb=no_vb_sum,
         proposed_v1=v1_sum,
         proposed_v2=v2_sum,
         baseline_events=list(baseline_sim.events),
+        two_way_no_vb_events=list(no_vb_sim.events),
         proposed_v1_events=list(v1_sim.events),
         proposed_v2_events=list(v2_sim.events),
     )
@@ -126,6 +133,7 @@ def export_workloads_reports(
                 "workload": res.name,
                 "trace_length": res.trace_length,
                 "baseline": res.baseline.to_dict(),
+                "two_way_no_vb": res.two_way_no_vb.to_dict(),
                 "proposed_v1_noswap": res.proposed_v1.to_dict(),
                 "proposed_v2_swap": res.proposed_v2.to_dict(),
                 "improvement_v2_over_baseline": {
@@ -136,6 +144,14 @@ def export_workloads_reports(
                         res.baseline.amat_cycles - res.proposed_v2.amat_cycles, 4
                     ),
                     "amat_reduction_pct": round(amat_gain_pct, 2),
+                },
+                "ablation_victim_buffer_effect": {
+                    "hit_rate_gain_over_2way_pct": round(
+                        res.proposed_v2.effective_hit_rate_pct - res.two_way_no_vb.effective_hit_rate_pct, 2
+                    ),
+                    "amat_reduction_over_2way_cycles": round(
+                        res.two_way_no_vb.amat_cycles - res.proposed_v2.amat_cycles, 4
+                    ),
                 },
             }
         )
@@ -167,7 +183,7 @@ def export_workloads_reports(
             ]
         )
         for res in results:
-            for s in (res.baseline, res.proposed_v1, res.proposed_v2):
+            for s in (res.baseline, res.two_way_no_vb, res.proposed_v1, res.proposed_v2):
                 writer.writerow(
                     [
                         res.name,
@@ -230,15 +246,17 @@ def export_workloads_reports(
 
     # 5. Summary Markdown
     lines: list[str] = [
-        "# Ringkasan Hasil Simulasi & Pengujian Cache Memory",
+        "# Ringkasan Hasil Pengujian Simulator Cache",
+        "",
+        "Semua pengujian dijalankan dari kondisi cache kosong dengan ruang alamat 8-bit, ukuran blok 4 byte, kapasitas cache utama 8 blok (32 byte), serta latensi 1 siklus (cache hit), 2 siklus (victim hit), dan 20 siklus (miss ke memori utama).",
         "",
         "## 1. Perbandingan 3 Workload Utama",
         "",
-        "| Workload | Model | Akses | Cache Hit | Victim Hit | Total Miss | Effective Hit Rate | AMAT (siklus) |",
+        "| Workload | Model | Akses | Cache Hit | Victim Hit | Miss | Hit Rate Efektif | AMAT (siklus) |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for res in results:
-        for s in (res.baseline, res.proposed_v1, res.proposed_v2):
+        for s in (res.baseline, res.two_way_no_vb, res.proposed_v1, res.proposed_v2):
             lines.append(
                 f"| {res.name} | {s.model_name} | {s.total_accesses} | {s.cache_hits} | "
                 f"{s.victim_hits} | {s.total_misses} | {s.effective_hit_rate_pct:.2f}% | {s.amat_cycles:.4f} |"
@@ -247,9 +265,35 @@ def export_workloads_reports(
     lines.extend(
         [
             "",
-            "## 2. Verifikasi 6 Skenario Fungsional Wajib",
+            "## 2. Pemisahan Pengaruh 2-Way dan Victim Buffer (Kontrol Ablasi)",
             "",
-            "| Skenario | Status | Baseline (Hit / Miss / AMAT) | Usulan v2 (CH / VH / TM / AMAT) | Catatan Verifikasi |",
+            "Tabel berikut memisahkan berapa besar perubahan yang datang dari pemetaan 2-way saja dan berapa besar tambahan dari Victim Buffer 2 entri (dibandingkan pada varian v2 dengan swap):",
+            "",
+            "| Workload | Baseline | 2-Way Tanpa VB | Tambahan dari 2-Way | 2-Way + VB (v2) | Tambahan dari VB |",
+            "|---|---|---|---|---|---|",
+        ]
+    )
+    for res in results:
+        hr_2way = res.two_way_no_vb.effective_hit_rate_pct - res.baseline.effective_hit_rate_pct
+        hr_vb = res.proposed_v2.effective_hit_rate_pct - res.two_way_no_vb.effective_hit_rate_pct
+        amat_2way = res.baseline.amat_cycles - res.two_way_no_vb.amat_cycles
+        amat_vb = res.two_way_no_vb.amat_cycles - res.proposed_v2.amat_cycles
+        amat_2way_str = f"{-amat_2way:+.2f} siklus" if amat_2way != 0 else "0.00 siklus"
+        amat_vb_str = f"{-amat_vb:+.2f} siklus" if amat_vb != 0 else "0.00 siklus"
+        lines.append(
+            f"| {res.name} | {res.baseline.effective_hit_rate_pct:.2f}% ({res.baseline.amat_cycles:.2f}) | "
+            f"{res.two_way_no_vb.effective_hit_rate_pct:.2f}% ({res.two_way_no_vb.amat_cycles:.2f}) | "
+            f"+{hr_2way:.2f}% ({amat_2way_str}) | "
+            f"{res.proposed_v2.effective_hit_rate_pct:.2f}% ({res.proposed_v2.amat_cycles:.2f}) | "
+            f"+{hr_vb:.2f}% ({amat_vb_str}) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 3. Verifikasi 6 Skenario Fungsional Wajib",
+            "",
+            "| Skenario | Status | Baseline (Hit / Miss / AMAT) | Usulan v2 (CH / VH / TM / AMAT) | Catatan |",
             "|---|---|---|---|---|",
         ]
     )
@@ -263,23 +307,29 @@ def export_workloads_reports(
         )
 
     b_comp = results[0].baseline.complexity
+    n_comp = results[0].two_way_no_vb.complexity
     p_comp = results[0].proposed_v2.complexity
     lines.extend(
         [
             "",
-            "## 3. Perbandingan Revisi Desain: Usulan v1 (No-Swap) vs v2 (Jouppi Swap)",
+            "## 4. Perbandingan v1 (No-Swap) vs v2 (Swap Jouppi)",
             "",
-            "- **Desain v1 (No-Swap):** Blok yang ditemukan di Victim Buffer dibaca langsung (2 siklus) tanpa memindahkan isinya ke cache utama.",
-            "- **Desain v2 (Jouppi Swap):** Mengikuti mekanisme Jouppi (1990), saat terjadi *Victim Hit* blok di Victim Buffer ditukar dengan blok korban LRU di set cache utama (dan pointer FIFO diperbarui).",
-            "- **Temuan Eksperimen:** Pada **Workload 3 (Campuran)** yang memiliki pergeseran *hot working set* (*temporal locality*), v2 menurunkan AMAT dibanding v1 karena blok hangat kembali ke cache utama (1 siklus). Sebaliknya, pada rotasi siklik seragam 3–4 blok (**Workload 2**), *swap* menyebabkan setiap blok keluar-masuk Victim Buffer (2 siklus), sehingga v1 menghasilkan AMAT sedikit lebih rendah meskipun *effective hit rate* keduanya identik (87.50%).",
+            "Pada mode v1, blok yang kena victim hit langsung dibaca dari Victim Buffer tanpa dipindahkan ke cache utama. Pada mode v2 (mengikuti Jouppi, 1990), blok tersebut ditukar kembali ke cache utama dengan blok LRU dari set yang sama.",
             "",
-            "## 4. Biaya Relatif Kompleksitas & Trade-off",
+            "Hasilnya tidak selalu satu arah. Di Workload 3 yang punya pengulangan lokal pada pasangan blok hangat, v2 sedikit lebih cepat karena blok yang baru dipakai lagi balik ke cache utama dengan latensi 1 siklus (AMAT 5.7959 dibanding 5.8367). Di Workload 2 yang berisi rotasi siklik 3 sampai 4 blok, swap malah membuat tiap blok keluar-masuk Victim Buffer (2 siklus), jadi v1 sedikit lebih cepat (3.7188 dibanding 4.0000) meski hit rate efektif keduanya sama di 87.50%.",
             "",
-            "| Parameter | Baseline (Direct-Mapped) | Usulan (2-Way + Victim Buffer) |",
-            "|---|---|---|",
-            f"| Penyimpanan Data | {b_comp.total_data_bytes} Byte | {p_comp.total_data_bytes} Byte ({p_comp.main_cache_bytes}B + {p_comp.victim_buffer_bytes}B VB) |",
-            f"| Komparator Tag | {b_comp.tag_comparators} | {p_comp.tag_comparators} |",
-            f"| Total Bit Metadata | {b_comp.metadata_bits} bit ({b_comp.metadata_breakdown}) | {p_comp.metadata_bits} bit ({p_comp.metadata_breakdown}) |",
+            "## 5. Biaya Kompleksitas Perangkat Keras (Relatif)",
+            "",
+            "| Parameter | Baseline (Direct-Mapped) | Kontrol (2-Way Tanpa VB) | Usulan (2-Way + VB) |",
+            "|---|---|---|---|",
+            f"| Penyimpanan Data | {b_comp.total_data_bytes} byte | {n_comp.total_data_bytes} byte | {p_comp.total_data_bytes} byte ({p_comp.main_cache_bytes}B + {p_comp.victim_buffer_bytes}B VB) |",
+            f"| Komparator Tag | {b_comp.tag_comparators} | {n_comp.tag_comparators} | {p_comp.tag_comparators} |",
+            f"| Bit Metadata | {b_comp.metadata_bits} bit | {n_comp.metadata_bits} bit | {p_comp.metadata_bits} bit |",
+            "",
+            "Rincian bit metadata:",
+            f"- Baseline: {b_comp.metadata_breakdown}",
+            f"- Kontrol 2-Way tanpa VB: {n_comp.metadata_breakdown}",
+            f"- Usulan 2-Way + VB: {p_comp.metadata_breakdown}",
             "",
         ]
     )

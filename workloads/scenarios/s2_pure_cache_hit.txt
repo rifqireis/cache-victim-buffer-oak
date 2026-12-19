@@ -1,3 +1,2 @@
-# Skenario 2: Cache Hit Murni Berulang
-# Mengakses byte-byte berbeda di dalam 2 blok yang sama (Blok 0: 0..3, Blok 1: 4..7).
+# Skenario 2: Cache hit berulang pada byte berbeda di blok 0 (0..3) dan blok 1 (4..7)
 0 1 2 3 0 2 4 5 6 7 4 7

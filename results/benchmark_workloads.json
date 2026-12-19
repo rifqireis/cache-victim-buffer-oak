@@ -25,6 +25,29 @@
         "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
       }
     },
+    "two_way_no_vb": {
+      "model_name": "Kontrol (2-Way Tanpa VB)",
+      "variant": "two_way_no_vb",
+      "total_accesses": 64,
+      "cache_hits": 56,
+      "victim_hits": 0,
+      "total_misses": 8,
+      "total_cycles": 216,
+      "main_cache_hit_rate_pct": 87.5,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 87.5,
+      "miss_rate_pct": 12.5,
+      "amat_cycles": 3.375,
+      "complexity": {
+        "model_name": "Kontrol (2-Way Tanpa Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 2,
+        "metadata_bits": 44,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU = 44 bit"
+      }
+    },
     "proposed_v1_noswap": {
       "model_name": "Usulan v1 (2-Way + VB No-Swap)",
       "variant": "proposed_v1_noswap",
@@ -75,6 +98,10 @@
       "effective_hit_rate_delta_pct": 0.0,
       "amat_reduction_cycles": 0.0,
       "amat_reduction_pct": 0.0
+    },
+    "ablation_victim_buffer_effect": {
+      "hit_rate_gain_over_2way_pct": 0.0,
+      "amat_reduction_over_2way_cycles": 0.0
     }
   },
   {
@@ -101,6 +128,29 @@
         "tag_comparators": 1,
         "metadata_bits": 32,
         "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "two_way_no_vb": {
+      "model_name": "Kontrol (2-Way Tanpa VB)",
+      "variant": "two_way_no_vb",
+      "total_accesses": 32,
+      "cache_hits": 8,
+      "victim_hits": 0,
+      "total_misses": 24,
+      "total_cycles": 488,
+      "main_cache_hit_rate_pct": 25.0,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 25.0,
+      "miss_rate_pct": 75.0,
+      "amat_cycles": 15.25,
+      "complexity": {
+        "model_name": "Kontrol (2-Way Tanpa Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 2,
+        "metadata_bits": 44,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU = 44 bit"
       }
     },
     "proposed_v1_noswap": {
@@ -153,6 +203,10 @@
       "effective_hit_rate_delta_pct": 87.5,
       "amat_reduction_cycles": 16.0,
       "amat_reduction_pct": 80.0
+    },
+    "ablation_victim_buffer_effect": {
+      "hit_rate_gain_over_2way_pct": 62.5,
+      "amat_reduction_over_2way_cycles": 11.25
     }
   },
   {
@@ -179,6 +233,29 @@
         "tag_comparators": 1,
         "metadata_bits": 32,
         "metadata_breakdown": "8x(3b tag + 1b valid) = 32 bit"
+      }
+    },
+    "two_way_no_vb": {
+      "model_name": "Kontrol (2-Way Tanpa VB)",
+      "variant": "two_way_no_vb",
+      "total_accesses": 49,
+      "cache_hits": 30,
+      "victim_hits": 0,
+      "total_misses": 19,
+      "total_cycles": 410,
+      "main_cache_hit_rate_pct": 61.22,
+      "victim_hit_rate_pct": 0.0,
+      "effective_hit_rate_pct": 61.22,
+      "miss_rate_pct": 38.78,
+      "amat_cycles": 8.3673,
+      "complexity": {
+        "model_name": "Kontrol (2-Way Tanpa Victim Buffer)",
+        "main_cache_bytes": 32,
+        "victim_buffer_bytes": 0,
+        "total_data_bytes": 32,
+        "tag_comparators": 2,
+        "metadata_bits": 44,
+        "metadata_breakdown": "40b cache (8x(4+1)) + 4b LRU = 44 bit"
       }
     },
     "proposed_v1_noswap": {
@@ -231,6 +308,10 @@
       "effective_hit_rate_delta_pct": 40.82,
       "amat_reduction_cycles": 7.6122,
       "amat_reduction_pct": 56.77
+    },
+    "ablation_victim_buffer_effect": {
+      "hit_rate_gain_over_2way_pct": 14.29,
+      "amat_reduction_over_2way_cycles": 2.5714
     }
   }
 ]

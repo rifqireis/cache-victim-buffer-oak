@@ -1,6 +1,5 @@
-# Workload 1: Sekuensial (Spatial Locality & Pemanfaatan Kapasitas 32 Byte)
-# Akses berurutan 0..31 (8 blok x 4 byte = 32 byte) diulang 2 pass (total 64 akses).
-# Menguji kondisi terkontrol di mana kapasitas kedua desain (8 blok) cukup menampung working set.
+# Workload 1: Sekuensial (alamat 0..31 diulang 2 kali, total 64 akses)
+# 8 blok x 4 byte pas dengan kapasitas cache utama (32 byte) di kedua model.
 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15

@@ -40,11 +40,18 @@ class TestAddressAndComplexity(unittest.TestCase):
 
     def test_complexity_matches_revised_report(self) -> None:
         base_c = compute_complexity(self.cfg, "baseline")
+        no_vb_c = compute_complexity(CacheConfig(victim_buffer_entries=0), "proposed")
         prop_c = compute_complexity(self.cfg, "proposed")
 
         self.assertEqual(base_c.total_data_bytes, 32)
         self.assertEqual(base_c.tag_comparators, 1)
         self.assertEqual(base_c.metadata_bits, 32)
+
+        self.assertEqual(no_vb_c.model_name, "Kontrol (2-Way Tanpa Victim Buffer)")
+        self.assertEqual(no_vb_c.total_data_bytes, 32)
+        self.assertEqual(no_vb_c.victim_buffer_bytes, 0)
+        self.assertEqual(no_vb_c.tag_comparators, 2)
+        self.assertEqual(no_vb_c.metadata_bits, 44)
 
         self.assertEqual(prop_c.main_cache_bytes, 32)
         self.assertEqual(prop_c.victim_buffer_bytes, 8)
@@ -61,10 +68,11 @@ class TestCacheModels(unittest.TestCase):
     def test_direct_mapped_conflict_miss(self) -> None:
         dm = DirectMappedCache()
         # 0 (blk 0, idx 0) and 32 (blk 8, idx 0) ping-pong
-        summary = dm.run_trace([0, 32, 0, 32])
-        self.assertEqual(summary.cache_hits, 0)
+        summary = dm.run_trace([0, 32, 0, 32, 32])
+        self.assertEqual(summary.cache_hits, 1)
         self.assertEqual(summary.total_misses, 4)
-        self.assertAlmostEqual(summary.amat_cycles, 20.0)
+        self.assertEqual([e.status for e in dm.events], ["MISS", "MISS", "MISS", "MISS", "HIT"])
+        self.assertAlmostEqual(summary.amat_cycles, (4 * 20 + 1) / 5)
 
     def test_two_way_absorbs_two_way_conflict(self) -> None:
         prop = TwoWayVictimCache(swap_on_victim_hit=True)
@@ -123,12 +131,16 @@ class TestWorkloadsScenariosAndCLI(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent
         res2 = run_comparison("Workload 2", load_trace_file(root / "workloads" / "workload2_pingpong.txt"))
         self.assertEqual(res2.baseline.cache_hits, 0)
-        self.assertGreater(res2.proposed_v2.effective_hit_rate_pct, 80.0)
-        self.assertLess(res2.proposed_v2.amat_cycles, res2.baseline.amat_cycles)
+        self.assertLess(res2.baseline.effective_hit_rate_pct, res2.two_way_no_vb.effective_hit_rate_pct)
+        self.assertLess(res2.two_way_no_vb.effective_hit_rate_pct, res2.proposed_v2.effective_hit_rate_pct)
+        self.assertGreater(res2.baseline.amat_cycles, res2.two_way_no_vb.amat_cycles)
+        self.assertGreater(res2.two_way_no_vb.amat_cycles, res2.proposed_v2.amat_cycles)
 
         res3 = run_comparison("Workload 3", load_trace_file(root / "workloads" / "workload3_mixed.txt"))
-        self.assertGreater(res3.proposed_v2.effective_hit_rate_pct, res3.baseline.effective_hit_rate_pct)
-        self.assertLess(res3.proposed_v2.amat_cycles, res3.baseline.amat_cycles)
+        self.assertLess(res3.baseline.effective_hit_rate_pct, res3.two_way_no_vb.effective_hit_rate_pct)
+        self.assertLess(res3.two_way_no_vb.effective_hit_rate_pct, res3.proposed_v2.effective_hit_rate_pct)
+        self.assertGreater(res3.baseline.amat_cycles, res3.two_way_no_vb.amat_cycles)
+        self.assertGreater(res3.two_way_no_vb.amat_cycles, res3.proposed_v2.amat_cycles)
         # Pada Workload 3 (memiliki temporal locality), v2 (Jouppi Swap) unggul atas v1 (No-Swap)
         self.assertLess(res3.proposed_v2.amat_cycles, res3.proposed_v1.amat_cycles)
 

@@ -17,6 +17,7 @@ venv/
 # Temporary / Scratch
 *.tmp
 
-# Raw WhatsApp archive duplicates (already extracted under docs/extracted_*)
+# Raw WhatsApp archive duplicates & local drafts archive (kept on disk, not tracked)
 docs/*.zip
+docs/_archive/
 
