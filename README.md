@@ -46,6 +46,8 @@ Model kontrol `2-Way Tanpa VB` disertakan supaya kita bisa melihat mana peningka
 │   ├── A. Desain Baseline (Direct-Mapped Cache - 8 Blok).drawio.drawio
 │   ├── B. Desain Usulan (2-Way Set-Associative + Victim Buffer).drawio.drawio
 │   ├── Laporan_Project_Akhir_Oarkom_revisi.docx
+│   ├── PANDUAN_LANJUTAN_TIM.md
+│   ├── PANDUAN_LANJUTAN_TIM.pdf
 │   ├── Panduan Kerja dan Proposal Project Akhir OAK.pdf
 │   ├── Panduan_Project_Akhir_Organisasi_dan_Arsitektur_Komputer.pdf
 │   ├── diagram_baseline.jpeg
