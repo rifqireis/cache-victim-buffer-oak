@@ -53,6 +53,9 @@ Model kontrol `2-Way Tanpa VB` disertakan supaya kita bisa melihat mana peningka
 │   ├── proposal_1_halaman.pdf
 │   └── referensi/
 ├── results/
+│   ├── screenshots/
+│   │   ├── terminal_benchmark.png
+│   │   └── terminal_s4_victim_hit.png
 │   ├── benchmark_workloads.csv
 │   ├── benchmark_workloads.json
 │   ├── scenarios_report.json
